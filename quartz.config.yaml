@@ -70,7 +70,7 @@ plugins:
     enabled: true
     order: 40
   # TDOC Export — test integration (only in export-integration branch)
-  # Rebuild marker: center export checkmarks and tighten mobile export icon gap
+  # Rebuild marker: nested explorer, Obsidian links, media embedding and PDF navigation
   - source: github:semsig13-tech/quartz-export#integration-test
     enabled: true
     order: 95
