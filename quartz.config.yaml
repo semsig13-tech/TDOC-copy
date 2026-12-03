@@ -70,7 +70,7 @@ plugins:
     enabled: true
     order: 40
   # TDOC Export — test integration (only in export-integration branch)
-  # Rebuild marker: final export tree, wiki links, Word bookmarks, PDF link annotations and media paths
+  # Rebuild marker: media publishing, DOCX image embedding and selectable print-to-PDF
   - source: github:semsig13-tech/quartz-export#integration-test
     enabled: true
     order: 95
