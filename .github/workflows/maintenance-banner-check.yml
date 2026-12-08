@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [v5]
   push:
-    branches: [maintenance-banner]
+    branches: [v5, maintenance-banner]
 
 permissions:
   contents: read
