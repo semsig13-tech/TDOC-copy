@@ -42,6 +42,8 @@ jobs:
         run: npm ci
       - name: Install Quartz plugins
         run: npx quartz plugin install
+      - name: Refresh maintenance banner plugin
+        run: npx quartz plugin install --latest quartz-maintenance-banner
       - name: Build Quartz
         run: npx quartz build
       - name: Upload artifact
