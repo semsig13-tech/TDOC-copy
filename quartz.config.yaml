@@ -283,6 +283,19 @@ plugins:
       display: all
   - source: "github:vazome/quartz-image-zoom"
     enabled: true
+  # Уведомление о сервисных работах.
+  - source: github:semsig13-tech/quartz-maintenance-banner
+    enabled: true
+    options:
+      enabled: true
+      title: "Плановые сервисные работы"
+      message: "В указанный период портал может быть временно недоступен."
+      start: "2026-12-10T22:00:00+03:00"
+      end: "2026-12-11T02:00:00+03:00"
+      timeZone: "Europe/Moscow"
+    layout:
+      position: header
+      priority: 1
 layout:
   groups:
     toolbar:
