@@ -335,4 +335,4 @@ layout:
     canvas: {}
     bases: {}
 
-# Rebuild export pipeline with Obsidian media, link and TOC corrections.
+# Rebuild export pipeline after Word TOC, image resolver, math and route corrections (2026-12-10).
