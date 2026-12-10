@@ -1,3 +1,4 @@
+# Rebuild TDOC-copy after DOCX bookmark serialization fix (quartz-export 6ff5e683; 2026-12-10).
 # Rebuild TDOC-copy with unique DOCX bookmark IDs and restored PDF print-tab flow (quartz-export af1e1635; 2026-12-10).
 # Rebuild TDOC-copy with background PDF print flow (quartz-export 626bdbeb; 2026-12-10).
 # Rebuild with Word bookmark fix and restored PDF print tab (quartz-export 71b98eee; 2026-12-10).
