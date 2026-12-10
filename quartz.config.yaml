@@ -69,7 +69,7 @@ plugins:
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
     order: 40
-  # TDOC Export — main branch; Explorer parity, metadata cleanup and document export fixes
+  # TDOC Export — main branch; native editable equations, block anchors, PDF math and centered images
   - source: github:semsig13-tech/quartz-export#main
     enabled: true
     order: 95
