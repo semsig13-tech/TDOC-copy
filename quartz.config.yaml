@@ -334,3 +334,5 @@ layout:
         right: []
     canvas: {}
     bases: {}
+
+# Rebuild export pipeline with Obsidian media, link and TOC corrections.
