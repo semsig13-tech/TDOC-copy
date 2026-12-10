@@ -342,4 +342,4 @@ layout:
     canvas: {}
     bases: {}
 
-# Rebuild export pipeline after Word TOC, image resolver, math and route corrections (2026-12-10; final plugin main).
+# Rebuild export pipeline with table block-reference bookmark fix (quartz-export 19a06d81; 2026-12-10).
