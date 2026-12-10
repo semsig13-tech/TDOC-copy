@@ -39,6 +39,12 @@ jobs:
         run: npx quartz plugin install --latest quartz-maintenance-banner
       - name: Build Quartz
         run: npx quartz build
+      - name: Verify exporter manifest, media and KaTeX assets
+        run: |
+          test -s "public/static/tdoc-export-index.json"
+          test -s "public/static/katex/katex.min.css"
+          test -s "public/media/Параметрирование CM_15/Описание и работа релейной защиты/МТЗ/2.png"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
