@@ -21,6 +21,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - name: Clear generated site and plugin caches
+        run: rm -rf public .quartz/plugins .quartz/cache .cache
+
       - uses: actions/setup-node@v6
         with:
           node-version: 24
