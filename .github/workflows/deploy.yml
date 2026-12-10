@@ -33,10 +33,8 @@ jobs:
             ${{ runner.os }}-node-
       - name: Install dependencies
         run: npm ci
-      - name: Install Quartz plugins
-        run: npx quartz plugin install
-      - name: Refresh maintenance banner plugin (accent #33856E)
-        run: npx quartz plugin install --latest quartz-maintenance-banner
+      - name: Install Quartz plugins from config (fresh Git sources)
+        run: npx quartz plugin install --from-config --latest
       - name: Build Quartz
         run: npx quartz build
       - name: Verify exporter manifest, media and KaTeX assets
