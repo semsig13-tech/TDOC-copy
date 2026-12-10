@@ -1,5 +1,5 @@
 # Trigger clean TDOC-copy rebuild (2026-12-10; requested rebuild).
-# Rebuild with quartz-export/main after document ordering, Word anchors and figure-table formatting fixes (2026-12-10; plugin f8c6d87).
+# Rebuild with quartz-export/main after DOCX bookmark identifier fix (docx 9.16.0; 2026-12-10).
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
   pageTitle: TDOC
