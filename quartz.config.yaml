@@ -1,3 +1,4 @@
+# Rebuild TDOC-copy with background PDF print flow (quartz-export 626bdbeb; 2026-12-10).
 # Trigger clean TDOC-copy rebuild (2026-12-10; requested rebuild).
 # Rebuild with quartz-export/main after DOCX bookmark identifier fix (docx 9.16.0; 2026-12-10).
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
