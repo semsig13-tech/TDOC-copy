@@ -1,3 +1,4 @@
+# Rebuild with quartz-export/main after Explorer, Word TOC, image, formula and PDF fixes (2026-12-10; plugin 9c6a243).
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
   pageTitle: TDOC
