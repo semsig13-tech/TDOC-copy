@@ -46,8 +46,6 @@ jobs:
           test -s "public/static/katex/katex.min.css"
           test -s "public/media/Параметрирование CM_15/Описание и работа релейной защиты/МТЗ/2.png"
 
-      - name: Inject AI chat widget
-        run: python3 rag/inject_widget.py public rag/widget-snippet.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
