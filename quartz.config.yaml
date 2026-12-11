@@ -1,3 +1,4 @@
+# Rebuild TDOC-copy with shared figure-table normalization and image fallback (quartz-export 82d441e; 2026-12-11).
 # Rebuild TDOC-copy with flattened figure exports and corrected Markdown fragment anchors (quartz-export 949fc5a; 2026-12-10).
 # Rebuild TDOC-copy with figure tables borderless and images fitted to page (quartz-export b0d243a; 2026-12-10).
 # Rebuild TDOC-copy after preserving resolved DOCX bookmark links (quartz-export c33b46dc; 2026-12-10).
