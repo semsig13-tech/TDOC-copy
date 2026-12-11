@@ -349,6 +349,6 @@ layout:
     canvas: {}
     bases: {}
 
-# Rebuild export pipeline with table block-reference bookmark fix (quartz-export 19a06d81; 2026-12-10).
+# Rebuild TDOC-copy with restored Obsidian image embeds and separate module transclusions (quartz-export b65389b; 2026-12-11).
 # Rebuild with the latest quartz-export link and print-header fixes.
 # Rebuild with the latest figure layout and PDF print controls.
