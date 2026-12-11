@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 BASE_URL = "https://ai.api.cloud.yandex.net/v1"
-INDEX_NAME_DEFAULT = "tdoc-copy"
+INDEX_NAME_DEFAULT = "tdoc-docs"
 
 
 def make_client():
@@ -133,7 +133,10 @@ def main() -> int:
             data = (out / meta["file"]).read_bytes()
             fname = Path(meta["file"]).name
             kwargs = {"extra_body": {"format": "chunks"}} if fmt == "chunks" else {}
-            f = retry(lambda: client.files.create(file=(fname, data), purpose="assistants", **kwargs), "upload")
+            # API Яндекса проверяет MIME-тип: для формата chunks нужен application/jsonlines
+            # (по расширению .jsonl SDK подставляет другой тип — и сервер отвечает 400).
+            mime = "application/jsonlines" if fmt == "chunks" else "text/markdown"
+            f = retry(lambda: client.files.create(file=(fname, data, mime), purpose="assistants", **kwargs), "upload")
             retry(lambda: client.vector_stores.files.create(vector_store_id=store_id, file_id=f.id), "attach")
             wait_file(client, store_id, f.id)
         except Exception as e:  # noqa: BLE001
