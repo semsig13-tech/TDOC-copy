@@ -323,6 +323,15 @@ plugins:
     layout:
       position: header
       priority: 1
+  # Чат-ассистент (виджет Yandex AI Studio). Один и тот же плагин на песочнице и на основном портале.
+  - source: github:semsig13-tech/quartz-ai-chat-widget
+    enabled: true
+    options:
+      channelId: "aac4u0vk9aqghuhieaii"
+      excludeSlugs: ["404"]
+    layout:
+      position: header
+      priority: 2
 layout:
   groups:
     toolbar:
