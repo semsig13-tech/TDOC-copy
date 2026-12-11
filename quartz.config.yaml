@@ -71,7 +71,7 @@ plugins:
     order: 40
   # TDOC Export — test integration (only in export-integration branch)
   # Rebuild marker: media publishing, DOCX image embedding and selectable print-to-PDF
-  - source: github:semsig13-tech/quartz-export#integration-test
+  - source: github:semsig13-tech/quartz-export#main
     enabled: true
     order: 95
     options:
