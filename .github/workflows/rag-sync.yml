@@ -1,0 +1,114 @@
+name: RAG index sync (Yandex AI Studio)
+
+# Автообновление базы знаний чат-бота: при любом изменении content/** (Markdown или картинки)
+# пересобираем корпус и обновляем только изменившиеся страницы в поисковом индексе.
+on:
+  push:
+    branches: [v5]
+    paths:
+      - "content/**"
+      - "rag/*.py"
+      - "rag/requirements.txt"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Режим: init — первый запуск (создать индекс); sync — обычное обновление; rebuild — создать новый индекс с нуля"
+        type: choice
+        default: sync
+        options: [sync, init, rebuild]
+      vision_limit:
+        description: "Описать не более N НОВЫХ картинок (для пробного запуска, напр. 5). Пусто — все."
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 3 * * *"        # страховка раз в сутки (03:17 UTC): если пуш был пропущен, индекс догонит
+
+concurrency:
+  group: rag-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write               # нужно, чтобы сохранить rag/state/* (ID индекса и кэш описаний картинок)
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: v5
+
+      - name: Gate (автозапуск работает только после первого ручного запуска init)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ ! -f rag/state/index_state.json ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Индекс ещё не создан: запустите этот workflow вручную с mode=init (см. инструкцию). Автозапуск пропущен."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: rag/requirements.txt
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r rag/requirements.txt
+
+      - name: Build corpus (разбор Markdown + описание картинок)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          YC_API_KEY: ${{ secrets.YC_API_KEY }}
+          YC_FOLDER_ID: ${{ secrets.YC_FOLDER_ID }}
+          YC_VISION_MODEL: ${{ vars.YC_VISION_MODEL }}
+          PORTAL_BASE_URL: ${{ vars.PORTAL_BASE_URL || 'https://semsig13-tech.github.io/TDOC-copy' }}
+          LIMIT: ${{ github.event.inputs.vision_limit }}
+        run: |
+          ARGS="--content content --out rag/out --cache rag/state/image_cache.json"
+          if [ -n "$LIMIT" ]; then ARGS="$ARGS --vision-limit $LIMIT"; fi
+          python rag/build_corpus.py $ARGS
+
+      - name: Sync search index
+        if: steps.gate.outputs.run == 'true'
+        env:
+          YC_API_KEY: ${{ secrets.YC_API_KEY }}
+          YC_FOLDER_ID: ${{ secrets.YC_FOLDER_ID }}
+          MODE: ${{ github.event.inputs.mode }}
+          INDEX_NAME: ${{ vars.INDEX_NAME || 'tdoc-copy' }}
+        run: |
+          case "${MODE:-sync}" in
+            init)    python rag/sync_index.py --init ;;
+            rebuild) python rag/sync_index.py --rebuild ;;
+            *)       python rag/sync_index.py ;;
+          esac
+
+      - name: Check links (информационно — не останавливает процесс)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: python rag/check_urls.py --images
+
+      - name: Upload corpus preview (для проверки глазами)
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus-preview
+          path: rag/out/preview.md
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save state (ID индекса, кэш описаний картинок)
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "tdoc-rag-bot"
+          git config user.email "tdoc-rag-bot@users.noreply.github.com"
+          git add rag/state
+          if ! git diff --cached --quiet; then
+            git commit -m "rag: update index state [skip ci]"
+            git pull --rebase origin v5
+            git push origin HEAD:v5
+          fi
