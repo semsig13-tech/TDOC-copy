@@ -11,6 +11,12 @@
   "ocr": "",
   "type": ""
  },
+ "0141962a5da540e8a179ecc14ac8d9e6b64b71eeddf75a14e86a11f4a4e6fd8d": {
+  "description": "",
+  "model": "qwen3.6-35b-a3b",
+  "ocr": "",
+  "type": ""
+ },
  "018f14ee83d66f019f6c6c0e387eef34163aa69230dd373f2f5a84c6b8dba2b0": {
   "description": "",
   "model": "qwen3.6-35b-a3b",
@@ -1656,6 +1662,12 @@
   "type": ""
  },
  "b0489ba13c13de0317ddfb5c7ac70c01c5fa6c9af461218d33c5f89d3052aea8": {
+  "description": "",
+  "model": "qwen3.6-35b-a3b",
+  "ocr": "",
+  "type": ""
+ },
+ "b085a9f1f2d3b22e32b54bb01cb5d7265a21f798782e97781a170c8d21e71d1a": {
   "description": "",
   "model": "qwen3.6-35b-a3b",
   "ocr": "",
