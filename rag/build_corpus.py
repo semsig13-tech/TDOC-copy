@@ -226,6 +226,7 @@ class Ctx:
     used_images: set[str] = field(default_factory=set)
     image_context: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
+    broken_embeds: dict[tuple[str, str], set[str]] = field(default_factory=dict)  # (страница, раздел) -> где используется
     cur_context: str = ""
     depth: int = 0
     stack: list[str] = field(default_factory=list)
@@ -325,7 +326,7 @@ def transclude(ctx: Ctx, target: str, host: Page) -> str:
     anchor = anchor.split("|")[0]
     rel = resolve_page(ctx, name) if name.strip() else host.rel
     if not rel:
-        ctx.warnings.append(f"{host.rel}: не найдена страница для вставки ![[{target}]]")
+        ctx.broken_embeds.setdefault((name.strip(), ""), set()).add(host.rel)
         return ""
     page = ctx.pages[rel]
     key = f"{rel}#{anchor}"
@@ -335,7 +336,7 @@ def transclude(ctx: Ctx, target: str, host: Page) -> str:
     if anchor:
         sec = extract_section(page, anchor)
         if sec is None:
-            ctx.warnings.append(f"{host.rel}: не найден раздел «{anchor}» в «{rel}»")
+            ctx.broken_embeds.setdefault((rel, anchor), set()).add(host.rel)
             return ""
         blocks = sec
         # заголовок самого раздела уже виден как контекст — оставляем жирным
@@ -721,13 +722,17 @@ def describe_images(ctx: Ctx, cache_path: Path, limit: int | None) -> None:
     from openai import OpenAI  # type: ignore
 
     client = OpenAI(api_key=api_key, base_url="https://ai.api.cloud.yandex.net/v1", project=folder, max_retries=2)
-    model = os.environ.get("YC_VISION_MODEL", "qwen3.6-35b-a3b")
+    model = (os.environ.get("YC_VISION_MODEL") or "").strip() or "qwen3.6-35b-a3b"
     model_uri = model if "://" in model else f"gpt://{folder}/{model}"
     items = list(todo.items())[:limit] if limit else list(todo.items())
-    print(f"Описываю изображений: {len(items)} (модель {model_uri})")
+    print(f"Описываю изображений: {len(items)} (модель {model})")
+    stop = {"msg": ""}   # ошибка настроек (ключ, модель, права) — дальше пробовать бессмысленно
 
     def work(item: tuple[str, str]) -> tuple[str, dict | None]:
         sha, rel = item
+        if stop["msg"]:
+            return sha, None
+        err = ""
         for attempt in range(3):
             try:
                 url = prepare_image(ctx.root / rel)
@@ -746,8 +751,14 @@ def describe_images(ctx: Ctx, cache_path: Path, limit: int | None) -> None:
                 return sha, d
             except Exception as e:  # noqa: BLE001
                 err = f"{type(e).__name__}: {str(e)[:200]}"
+                if getattr(e, "status_code", None) in (400, 401, 403, 404):
+                    # повтор не поможет: неверная модель, ключ или права
+                    if not stop["msg"]:
+                        stop["msg"] = err
+                    break
                 time.sleep(2 * (attempt + 1))
-        print(f"  ✗ {rel}: {err}")
+        if not stop["msg"] or err == stop["msg"]:
+            print(f"  ✗ {rel}: {err}")
         return sha, None
 
     done = 0
@@ -760,6 +771,11 @@ def describe_images(ctx: Ctx, cache_path: Path, limit: int | None) -> None:
                 cache_path.write_text(json.dumps(ctx.cache, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
                 print(f"  {done}/{len(items)}")
     cache_path.write_text(json.dumps(ctx.cache, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    if stop["msg"]:
+        print(f"\n⚠ Описание картинок остановлено из-за ошибки настроек: {stop['msg']}\n"
+              f"  Проверьте: модель «{model}» доступна в каталоге; у API-ключа есть право yc.ai.foundationModels.execute; "
+              "переменная репозитория YC_VISION_MODEL либо не задана, либо содержит имя модели (например qwen3.6-35b-a3b) "
+              "или полный адрес gpt://<каталог>/<модель>.")
 
 
 # ----------------------------------------------------------------------------------------
@@ -882,7 +898,30 @@ def main() -> int:
           f"использовано картинок {len(ctx.used_images)}/{len(ctx.all_images)}, без описания {nodesc}")
     for w in sorted(set(ctx.warnings)):
         print("  ⚠", w)
+    print_broken_embeds(ctx)
     return 0
+
+
+def print_broken_embeds(ctx: Ctx) -> None:
+    """Битые вставки ![[страница#раздел]] — группируем: одна строка на причину, а не на каждое место."""
+    if not ctx.broken_embeds:
+        return
+    import difflib
+
+    names = {Path(r).stem: r for r in ctx.pages}
+    total = sum(len(v) for v in ctx.broken_embeds.values())
+    print(f"\n⚠ Битые вставки Obsidian: {len(ctx.broken_embeds)} цели, {total} мест в страницах. "
+          "Это ошибка содержимого репозитория: Quartz на портале тоже не покажет такой текст, "
+          "поэтому в базу бота он не попадает. Исправьте вставки в Markdown (или верните страницу/раздел).")
+    for (page, anchor), hosts in sorted(ctx.broken_embeds.items()):
+        if anchor:
+            print(f"  • в странице «{page}» нет раздела «{anchor}»")
+        else:
+            close = difflib.get_close_matches(page, list(names), n=2, cutoff=0.5)
+            hint = f"; похожие страницы: {', '.join('«' + c + '»' for c in close)}" if close else ""
+            print(f"  • нет страницы «{page}»{hint}")
+        shown = sorted(hosts)[:5]
+        print(f"    используется в {len(hosts)} стр.: " + "; ".join(Path(h).stem for h in shown) + (" …" if len(hosts) > 5 else ""))
 
 
 if __name__ == "__main__":
