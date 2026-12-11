@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 BASE_URL = "https://ai.api.cloud.yandex.net/v1"
-INDEX_NAME_DEFAULT = "tdoc-docs"
+INDEX_NAME_DEFAULT = "tdoc-copy"
 
 
 def make_client():
