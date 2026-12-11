@@ -128,7 +128,8 @@ def main() -> int:
     failed: list[str] = []
     for n, key in enumerate(to_add, 1):
         meta = wanted[key]
-        print(f"[{n}/{len(to_add)}] {meta['source']}  ({meta['chunks']} фрагм.)")
+        print(f"[{n}/{len(to_add)}] {meta['source']}  ({meta['chunks']} фрагм.)", flush=True)
+        t0 = time.time()
         try:
             data = (out / meta["file"]).read_bytes()
             fname = Path(meta["file"]).name
@@ -138,9 +139,11 @@ def main() -> int:
             mime = "application/jsonlines" if fmt == "chunks" else "text/markdown"
             f = retry(lambda: client.files.create(file=(fname, data, mime), purpose="assistants", **kwargs), "upload")
             retry(lambda: client.vector_stores.files.create(vector_store_id=store_id, file_id=f.id), "attach")
+            print("  … загружен, жду индексации", flush=True)
             wait_file(client, store_id, f.id)
+            print(f"  ✓ проиндексирован за {time.time() - t0:.0f} с", flush=True)
         except Exception as e:  # noqa: BLE001
-            print(f"  ✗ ошибка: {type(e).__name__}: {e}")
+            print(f"  ✗ ошибка: {type(e).__name__}: {e}", flush=True)
             failed.append(meta["source"])
             continue
         prev = files_state.get(key)

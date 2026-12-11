@@ -34,6 +34,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      PYTHONUNBUFFERED: "1"   # иначе лог Python в Actions появляется только в конце шага
     steps:
       - uses: actions/checkout@v6
         with:
