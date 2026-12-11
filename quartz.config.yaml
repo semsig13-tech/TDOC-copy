@@ -351,3 +351,4 @@ layout:
 
 # Rebuild export pipeline with table block-reference bookmark fix (quartz-export 19a06d81; 2026-12-10).
 # Rebuild with the latest quartz-export link and print-header fixes.
+# Rebuild with the latest figure layout and PDF print controls.
