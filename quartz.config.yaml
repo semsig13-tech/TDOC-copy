@@ -1,3 +1,4 @@
+# Rebuild export links for wiki targets and Obsidian block references (quartz-export 5f62e92; 2026-12-11).
 # Rebuild export dialog with Quartz content-index synchronization (quartz-export f45e7d1; 2026-12-11).
 # Rebuild TDOC-copy with DOCX-compatible figure paragraphs (quartz-export fba93cc; 2026-12-11).
 # Rebuild TDOC-copy with shared figure-table normalization and image fallback (quartz-export 82d441e; 2026-12-11).
