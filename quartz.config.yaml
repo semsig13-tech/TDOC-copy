@@ -70,7 +70,7 @@ plugins:
     enabled: true
     order: 40
   # TDOC Export — test integration (only in export-integration branch)
-  # Rebuild marker: corporate template validation 6d130b67, Plumb fonts, 200 dpi images, date header and DOCX-based PDF
+  # Rebuild marker: corporate template validation 2fa91274, native OMML/MathML PDF rendering, Plumb fonts and 200 dpi images
   - source: github:semsig13-tech/quartz-export#corporate-template
     enabled: true
     order: 95
