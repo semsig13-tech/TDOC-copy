@@ -297,6 +297,15 @@ plugins:
       display: all
   - source: "github:vazome/quartz-image-zoom"
     enabled: true
+  # Чат-ассистент (виджет Yandex AI Studio)
+  - source: github:semsig13-tech/quartz-ai-chat-widget
+    enabled: true
+    options:
+      channelId: "aac4u0vk9aqghuhieaii"
+      excludeSlugs: ["404"]
+    layout:
+      position: header
+      priority: 2
 layout:
   groups:
     toolbar:
