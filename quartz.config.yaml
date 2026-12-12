@@ -70,8 +70,8 @@ plugins:
     enabled: true
     order: 40
   # TDOC Export — test integration (only in export-integration branch)
-  # Rebuild marker: media publishing, DOCX image embedding and selectable print-to-PDF
-  - source: github:semsig13-tech/quartz-export#integration-test
+  # Rebuild marker: corporate DOCX theme, Plumb typography, date header and DOCX-based PDF rendering
+  - source: github:semsig13-tech/quartz-export#corporate-template
     enabled: true
     order: 95
     options:
