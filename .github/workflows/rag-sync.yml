@@ -37,7 +37,7 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"   # иначе лог Python в Actions появляется только в конце шага
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: v5
 
@@ -51,7 +51,7 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
@@ -96,7 +96,7 @@ jobs:
 
       - name: Upload corpus preview (для проверки глазами)
         if: always() && steps.gate.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: corpus-preview
           path: rag/out/preview.md
