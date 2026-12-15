@@ -362,3 +362,5 @@ layout:
 # Rebuild TDOC-copy with restored Obsidian image embeds and separate module transclusions (quartz-export b65389b; 2026-12-11).
 # Rebuild with the latest quartz-export link and print-header fixes.
 # Rebuild with the latest figure layout and PDF print controls.
+
+# Rebuild TDOC-copy with quartz-export browser bundle fix d1a88ddd (2026-12-15).
