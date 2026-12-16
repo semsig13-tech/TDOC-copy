@@ -1,4 +1,4 @@
-# Rebuild with cached TOC page references, repaired PAGEREF fields and configurable header image (quartz-export 523e2da; 2026-12-16).
+# Rebuild with cached TOC page references, repaired PAGEREF fields and configurable header image (quartz-export 8dc1e56; 2026-12-16).
 # Rebuild with final DOCX field cleanup, safe hyperlinks, six-level TOC/indents and live PDF progress (quartz-export 8d4f20c; PDF engine 076eb63; 2026-12-16).
 # Rebuild with DOCX link sanitation, six-level heading styles/TOC and dynamic cross-origin PDF conversion (quartz-export 63fff9c; PDF engine 076eb63; 2026-12-16).
 # Rebuild with browser bundle fix: include jszip in tdoc-export client (quartz-export 71a39d7; 2026-12-16).
@@ -102,7 +102,7 @@ plugins:
       buttonLabel: "Экспорт"
       customCss: static/export.css
       themeXml: themes/export-theme.xml
-      headerImagePath: static/tdoc-export-header.png
+      headerImagePath: static/header-image.png
       includeDrafts: false
   - source: "@quartz-community/table-of-contents"
     enabled: true
