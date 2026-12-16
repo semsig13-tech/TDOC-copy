@@ -1,3 +1,4 @@
+# Rebuild with DOCX link sanitation, six-level heading styles/TOC and dynamic cross-origin PDF conversion (quartz-export 63fff9c; PDF engine 076eb63; 2026-12-16).
 # Rebuild with browser bundle fix: include jszip in tdoc-export client (quartz-export 71a39d7; 2026-12-16).
 # Rebuild with Quartz Flex-group toolbar mount fix (quartz-export 35f3a18; 2026-12-16).
 # Rebuild with corrected exporter toolbar mount guard (quartz-export e28f995; 2026-12-16).
