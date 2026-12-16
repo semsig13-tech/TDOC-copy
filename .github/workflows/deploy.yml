@@ -41,6 +41,22 @@ jobs:
         run: npx quartz plugin install --from-config --latest
       - name: Build Quartz
         run: npx quartz build
+      - name: Prepare local LibreOffice PDF engine
+        run: |
+          set -euo pipefail
+          mkdir -p public/pdf-engine/bin
+          VERSION="v0.2.0"
+          BASE="https://github.com/eze-paz/libreoffice-wasm/releases/download/$VERSION"
+          for asset in soffice.js soffice.wasm soffice.data soffice.data.js.metadata; do
+            curl --fail --location --retry 3 "$BASE/$asset.gz" -o "public/pdf-engine/bin/$asset.gz"
+            gzip -df "public/pdf-engine/bin/$asset.gz"
+          done
+          for asset in engine.html coop.js libreoffice.js; do
+            curl --fail --location --retry 3 "https://raw.githubusercontent.com/eze-paz/libreoffice-wasm/$VERSION/$asset" -o "public/pdf-engine/$asset"
+          done
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/semsig13-tech/quartz-export/main/pdf-engine/bridge.html" -o public/pdf-engine/bridge.html
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/semsig13-tech/quartz-export/main/pdf-engine/bridge.js" -o public/pdf-engine/bridge.js
+
       - name: Verify exporter manifest, media and KaTeX assets
         run: |
           test -s "public/static/tdoc-export-index.json"
