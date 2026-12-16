@@ -59,6 +59,13 @@ jobs:
 
       - name: Verify exporter manifest, media and KaTeX assets
         run: |
+          test -s "public/pdf-engine/bridge.html"
+          test -s "public/pdf-engine/bridge.js"
+          test -s "public/pdf-engine/engine.html"
+          test -s "public/pdf-engine/libreoffice.js"
+          test -s "public/pdf-engine/bin/soffice.js"
+          test -s "public/pdf-engine/bin/soffice.wasm"
+          test -s "public/pdf-engine/bin/soffice.data"
           test -s "public/static/tdoc-export-index.json"
           test -s "public/static/katex/katex.min.css"
           test -s "public/media/Параметрирование CM_15/Описание и работа релейной защиты/МТЗ/2.png"
