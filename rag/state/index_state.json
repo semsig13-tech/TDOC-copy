@@ -160,6 +160,11 @@
    "sha256": "870742abef1b7c76a34be11bda8de3fd35c882655b820e964b7a36206fbbe3d1",
    "source": "Первый запуск/Настройка CM_15 при помощи Telarm Lite/Перечень типовых настроек и конфигураций.md"
   },
+  "p_d731aaa8f3": {
+   "file_id": "fvtgb704tfc4b1o3bc1g",
+   "sha256": "82be0a0f8bfb06b2b86a511f7803f9e1567558122e0de572fa6bbf87a104aee4",
+   "source": "Параметрирование CM_15/Описание и настройка релейной защиты и автоматики/Основные защиты/Дифференциальная защита трансформатора (ДЗТ).md"
+  },
   "p_d7eb5aada2": {
    "file_id": "fvtr2j65emruh3j9nbjf",
    "sha256": "cfabb41017482737151ecbb706af062508448568227f2f812568bcbf1262fbe9",
@@ -201,13 +206,13 @@
    "source": "Параметрирование CM_15/Описание и настройка релейной защиты и автоматики/Общие рекомендации по проверке РЗА.md"
   },
   "s_orphan_images": {
-   "file_id": "fvt0n9os443qgrkdeuu0",
-   "sha256": "fc67f68d0c36b646809dd2a0d3d11950eb426cfe95cb6fe77d7e7bfeddfa4cfa",
+   "file_id": "fvtqd7ocosoaphqecqne",
+   "sha256": "41d8aed6f8c422d24cc350546ed27fc4b0b81abdacdff81821ca2deab20eb318",
    "source": "(картинки без привязки к тексту)"
   },
   "s_structure": {
-   "file_id": "fvtvnodbdfpucsp1jtu6",
-   "sha256": "0f717812cbe93691497895e0d776256609a1e683ee804459847d3f81a2de2df6",
+   "file_id": "fvtmthlar4q0jocothae",
+   "sha256": "93f25710a68524c10f50600ca4b3675eff9672c8abfc720cb58c934cd77c9009",
    "source": "(оглавление портала)"
   }
  },
