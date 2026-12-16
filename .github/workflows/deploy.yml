@@ -1,4 +1,4 @@
-# Manual rebuild requested 2026-12-12; no deployment configuration changes.
+# Fresh Pages run requested 2026-12-16; avoid reusing the prior run with duplicate github-pages artifacts.
 name: Deploy Quartz site to GitHub Pages
 
 on:
