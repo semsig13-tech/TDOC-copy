@@ -334,7 +334,7 @@ plugins:
     layout:
       position: header
       priority: 1
-  # Чат-ассистент (Yandex AI Studio). Режим custom читает конфигурацию из отдельного JS-файла.
+  # Чат-ассистент (Yandex AI Studio). custom включается параметром mode и читает static/ai-chat-widget-config.js; обновлён quartz-ai-chat-widget main.
   - source: github:semsig13-tech/quartz-ai-chat-widget#main
     enabled: true
     options:
