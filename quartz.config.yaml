@@ -335,12 +335,12 @@ plugins:
     layout:
       position: header
       priority: 1
-  # Чат-ассистент (Yandex AI Studio). custom включается параметром mode и читает static/ai-chat-widget-config.js; обновлён quartz-ai-chat-widget main.
+  # Чат-ассистент (Yandex AI Studio). Конфигурация хранится в quartz-ai-chat-widget/config и загружается с jsDelivr.
   - source: github:semsig13-tech/quartz-ai-chat-widget#main
     enabled: true
     options:
       mode: custom
-      customConfigUrl: "/TDOC-copy/static/ai-chat-widget-config.js"
+      customConfigUrl: "https://cdn.jsdelivr.net/gh/semsig13-tech/quartz-ai-chat-widget@main/config/ai-chat-widget-config.js"
       excludeSlugs: ["404"]
     layout:
       position: header
