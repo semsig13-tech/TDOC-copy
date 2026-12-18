@@ -115,11 +115,6 @@
    "sha256": "4454579a7ca66d4504187ab0e2974cfe067dac415cbda315af0dc9710ad771aa",
    "source": "Параметрирование CM_15/Описание и настройка релейной защиты и автоматики/Основные защиты/Автоматическое повторное включение (АПВ)/Автоматическое повторное включение от защиты от однофазных замыканий на землю (АПВ ОЗЗ).md"
   },
-  "p_b8d322cca1": {
-   "file_id": "fvtij8n7tqu3563eqf1t",
-   "sha256": "37ecc19e776e958121c2898a0dc26462372218ba8b09071ba7bb3240bfcd848e",
-   "source": "index.md"
-  },
   "p_bdbd29fc83": {
    "file_id": "fvtqdb5fagt275o809pm",
    "sha256": "a494ce119a9d599d1164183483d9a6c3732fc22272f48e61705617a847a50a56",
@@ -206,13 +201,13 @@
    "source": "Параметрирование CM_15/Описание и настройка релейной защиты и автоматики/Общие рекомендации по проверке РЗА.md"
   },
   "s_orphan_images": {
-   "file_id": "fvtqd7ocosoaphqecqne",
-   "sha256": "41d8aed6f8c422d24cc350546ed27fc4b0b81abdacdff81821ca2deab20eb318",
+   "file_id": "fvtm7rti38cj9mbm6kkp",
+   "sha256": "d05b9d08a3c7ee7bb76a426ff89477ceeaa57f8072a608ad2e4b6c0ed0a5d89a",
    "source": "(картинки без привязки к тексту)"
   },
   "s_structure": {
-   "file_id": "fvtmthlar4q0jocothae",
-   "sha256": "93f25710a68524c10f50600ca4b3675eff9672c8abfc720cb58c934cd77c9009",
+   "file_id": "fvtplgl2p3af1altue89",
+   "sha256": "f2f14006f9376a5a30bb46f535fe443212b476038b701d8bc5d72535ad150619",
    "source": "(оглавление портала)"
   }
  },
